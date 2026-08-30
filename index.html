@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ml" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>തുല്യമായ കൂട്ടം - STD 4 Maths Unit 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#00BCD4', // Cyan
+                    secondary: '#FF9800', // Orange
+                    accent: '#E91E63', // Pink
+                    customBlue: '#2196F3',
+                    customGreen: '#4CAF50',
+                    customPurple: '#9C27B0',
+                },
+                fontFamily: {
+                    sans: ['Anek Malayalam', 'sans-serif'],
+                },
+                boxShadow: {
+                    'soft': '0 8px 20px rgba(0,0,0,0.15)',
+                    'inner-soft': 'inset 0 2px 4px rgba(0,0,0,0.1)',
+                }
+            }
+        }
+    }
+</script>
+<style>
+    body { 
+        background: linear-gradient(180deg, #E0F7FA 0%, #B2EBF2 40%, #ffffff 100%); 
+        min-height: 100vh; 
+        color: #263238; 
+    }
+    .screen { display: none; animation: fadeIn 0.3s ease-in-out; }
+    .screen.active { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .btn-gradient-1 { background: linear-gradient(135deg, #00BCD4, #0097A7); }
+    .btn-gradient-2 { background: linear-gradient(135deg, #FF9800, #F57C00); }
+    .btn-gradient-3 { background: linear-gradient(135deg, #E91E63, #C2185B); }
+    .btn-gradient-4 { background: linear-gradient(135deg, #2196F3, #1976D2); }
+    .btn-gradient-5 { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+    .btn-gradient-6 { background: linear-gradient(135deg, #4CAF50, #388E3C); }
+    .btn-gradient-7 { background: linear-gradient(135deg, #FF5722, #E64A19); }
+    .btn-gradient-8 { background: linear-gradient(135deg, #607D8B, #455A64); }
+
+    .btn-menu {
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+    }
+    .btn-menu:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+    }
+
+    .fillbox {
+        border: 2px solid #90A4AE; border-radius: 8px; padding: 4px 8px;
+        font-family: inherit; font-weight: bold; color: #006064;
+        text-align: center; background: white; outline: none;
+    }
+    .fillbox:focus { border-color: #00BCD4; }
+    
+    .grid-token {
+        display: inline-grid;
+        gap: 4px;
+        background: #fff;
+        padding: 8px;
+        border-radius: 8px;
+        border: 2px solid #B2EBF2;
+    }
+
+    @media print {
+        header, .no-print, .btn-menu, .controls, .progress-container, .back-btn { display: none !important; }
+        body { background: white !important; }
+        .content-box { box-shadow: none; border: none; padding: 0; }
+        #unitQPScreen.screen { display: flex !important; }
+        #unitQPScreen .section-header { display: none !important; }
+    }
+</style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+<div id="app" class="relative z-10 max-w-5xl mx-auto min-h-screen flex flex-col p-4">
+    <header class="bg-white/95 p-3 sm:p-4 rounded-2xl shadow-soft flex justify-between items-center mb-4 flex-wrap gap-3">
+        <div class="logo-area flex items-center gap-3 cursor-pointer" onclick="showScreen('homeScreen')">
+            <div class="text-3xl sm:text-4xl">➗</div>
+            <div>
+                <h1 class="text-xl sm:text-2xl text-cyan-700 font-extrabold">തുല്യമായ കൂട്ടം</h1>
+                <span class="text-xs sm:text-sm bg-orange-500 text-white px-2 py-1 rounded-full font-bold">STD 4 · MATHS · UNIT 9</span>
+            </div>
+        </div>
+        <div class="stats-bar flex items-center gap-4 bg-yellow-100 px-4 py-2 rounded-full border-2 border-yellow-500 font-bold text-lg">
+            <div class="stat-item flex items-center gap-1" title="Score">⭐ <span id="valScore">0</span></div>
+        </div>
+        <div class="controls flex gap-2 no-print">
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" id="btnAudioToggle" onclick="toggleAudio()" title="Sound">🔊</button>
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" onclick="printPage()" title="Print">🖨️</button>
+            <button class="w-10 h-10 bg-white border-2 border-gray-300 rounded-full flex justify-center items-center text-lg shadow-sm hover:scale-110 transition-transform" onclick="showScreen('homeScreen')" title="Home">🏠</button>
+        </div>
+    </header>
+
+    <div id="homeScreen" class="screen flex-col items-center w-full flex-1 active">
+        <div class="home-card bg-white/95 rounded-3xl p-6 sm:p-8 text-center shadow-soft w-full max-w-4xl mx-auto border-4 border-white">
+            <h1 class="text-3xl sm:text-4xl text-cyan-700 font-extrabold mb-2">➗ തുല്യമായ കൂട്ടം</h1>
+            <h2 class="text-lg sm:text-xl text-orange-600 font-bold mb-4">യൂണിറ്റ് 9 : ഗണിതം (STD 4)</h2>
+            <div class="bg-cyan-50 border-l-4 border-cyan-500 p-3 mx-auto max-w-xl italic text-cyan-800 rounded-md font-semibold mb-6">
+                "തുല്യമായി വീതിക്കുന്നതിനെക്കുറിച്ചും ഹരണത്തെക്കുറിച്ചും പഠിക്കാം."
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
+                <button class="btn-menu btn-gradient-1 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('learn')">
+                    <span class="text-3xl">📖</span> പഠിക്കാം
+                </button>
+                <button class="btn-menu btn-gradient-2 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('math_games')">
+                    <span class="text-3xl">🎮</span> ഗണിത കളികൾ
+                </button>
+                <button class="btn-menu btn-gradient-7 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('activities')">
+                    <span class="text-3xl">🎯</span> പ്രവർത്തനങ്ങൾ
+                </button>
+                <button class="btn-menu btn-gradient-4 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('mental_math')">
+                    <span class="text-3xl">🧠</span> മനക്കണക്ക്
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('problems')">
+                    <span class="text-3xl">💡</span> പ്രശ്നപരിഹാരം
+                </button>
+                <button class="btn-menu btn-gradient-8 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('worksheets')">
+                    <span class="text-3xl">📝</span> വർക്ക്ഷീറ്റുകൾ
+                </button>
+                <button class="btn-menu btn-gradient-3 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="openChoose('puzzles')">
+                    <span class="text-3xl">🧩</span> പസിലുകൾ
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2" onclick="showScreen('quizScreen')">
+                    <span class="text-3xl">❓</span> ക്വിസ്
+                </button>
+                <button class="btn-menu btn-gradient-5 px-4 py-4 rounded-2xl text-lg font-bold text-white flex flex-col items-center justify-center gap-2 sm:col-span-2 md:col-span-1 lg:col-span-4" onclick="showScreen('examMenuScreen')">
+                    <span class="text-3xl">📄</span> പരീക്ഷകൾ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chooseScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2" id="chooseTitle">വിഭാഗം തിരഞ്ഞെടുക്കുക</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-4xl mx-auto border-2 border-white">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="chooseList">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <div id="examMenuScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📄 പരീക്ഷകൾ</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-2xl mx-auto border-2 border-white text-center">
+             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <button class="btn-menu btn-gradient-5 px-4 py-6 rounded-2xl text-xl font-bold text-white flex flex-col items-center justify-center gap-3" onclick="showScreen('modelQPScreen')">
+                    <span class="text-4xl">📋</span>
+                    മോഡൽ ചോദ്യപേപ്പർ
+                </button>
+                <button class="btn-menu btn-gradient-6 px-4 py-6 rounded-2xl text-xl font-bold text-white flex flex-col items-center justify-center gap-3" onclick="showScreen('unitQPScreen')">
+                    <span class="text-4xl">📝</span>
+                    യൂണിറ്റ് ടെസ്റ്റ്
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contentScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2" id="contentTitle">Content</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="goBackFromContent()">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-4xl mx-auto border-2 border-white" id="contentBody">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <div id="quizScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">❓ തുല്യമായ കൂട്ടം ക്വിസ്</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('homeScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-6 shadow-soft w-full max-w-3xl mx-auto border-2 border-white">
+            <div id="quizScoreBox" class="hidden bg-yellow-100 border-2 border-yellow-500 rounded-xl p-4 text-center text-xl font-bold mb-4"></div>
+            <div id="quizContainer" class="space-y-4"></div>
+            <div class="text-center mt-6">
+                <button class="bg-gradient-to-r from-cyan-500 to-cyan-700 text-white px-8 py-3 rounded-full text-xl font-bold shadow-lg hover:scale-105 transition-transform" onclick="submitQuiz()">✅ ഉത്തരങ്ങൾ നൽകുക</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modelQPScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📋 മോഡൽ ചോദ്യപേപ്പർ</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('examMenuScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white/95 rounded-3xl p-5 sm:p-8 shadow-soft w-full max-w-3xl mx-auto border-2 border-white" id="modelQPContainer">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <div id="unitQPScreen" class="screen flex-col items-center w-full flex-1">
+        <div class="w-full flex justify-between items-center mb-5 bg-white p-3 sm:px-5 rounded-2xl shadow-soft section-header">
+            <div class="text-xl text-primary font-extrabold flex items-center gap-2">📄 യൂണിറ്റ് ടെസ്റ്റ്</div>
+            <button class="bg-gray-600 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-700 transition-colors" onclick="showScreen('examMenuScreen')">Back</button>
+        </div>
+        <div class="content-box bg-white rounded-xl p-5 sm:p-10 shadow-soft w-full max-w-4xl mx-auto text-black" style="font-family: 'Anek Malayalam', serif;">
+            <div class="flex justify-center gap-4 mb-6 no-print">
+                <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold shadow hover:bg-blue-700" onclick="window.print()">🖨️ Print</button>
+            </div>
+            <div id="unitQPPaper">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="feedbackModal" class="fixed inset-0 bg-black/70 z-50 hidden justify-center items-center p-4">
+    <div class="bg-white rounded-3xl p-8 text-center max-w-sm w-full border-4 border-yellow-400 shadow-2xl transform scale-95 transition-transform duration-300" id="modalContent">
+        <div class="text-6xl mb-4" id="modalIcon">🏅</div>
+        <h2 class="text-2xl font-extrabold text-cyan-700 mb-2" id="modalTitle">കൊള്ളാം!</h2>
+        <p class="text-lg font-semibold text-gray-700 mb-6" id="modalMsg">ഉത്തരം ശരിയാണ്!</p>
+        <button class="bg-cyan-600 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-cyan-700 transition-colors" onclick="closeModal()">തുടരുക</button>
+    </div>
+</div>
+
+<script>
+    // App State
+    let state = {
+        score: 0,
+        audioEnabled: true,
+        currentSection: null,
+        lastMenu: null,
+        quizSubmitted: false
+    };
+
+    const CONTENT_DATA = {
+        learn: [
+            { id: 'div_basics', icon: '➗', title: 'തുല്യമായി വീതിക്കാം', desc: 'തുല്യമായ കൂട്ടങ്ങളാക്കി മാറ്റുന്നത് ഹരണം' },
+            { id: 'div_relation', icon: '↔️', title: 'ഗുണനവും ഹരണവും', desc: 'ഗുണനവും ഹരണവും തമ്മിലുള്ള ബന്ധം' },
+            { id: 'div_repeated_sub', icon: '➖', title: 'ആവർത്തിച്ചുള്ള കുറയ്ക്കൽ', desc: 'ഹരണം എന്നാൽ ആവർത്തിച്ചുള്ള കുറയ്ക്കലാണ്' }
+        ],
+        math_games: [
+            { id: 'game_fruit', icon: '🥗', title: 'ഫ്രൂട്ട് സാലഡ്', desc: 'ഓറഞ്ച് തുല്യമായി വീതിക്കാം' },
+            { id: 'game_dice', icon: '🎲', title: 'ഡൈസ് കളി', desc: 'ഹരിച്ച് മുന്നേറാം' }
+        ],
+        activities: [
+            { id: 'act_soap', icon: '🧼', title: 'സോപ്പുകട്ടകൾ', desc: 'സോപ്പുകട്ടകൾ തുല്യമായി പെട്ടികളിലാക്കാം' },
+            { id: 'act_doll', icon: '🪆', title: 'പാവ നിർമ്മാണം', desc: 'പാവകൾ പെട്ടികളിൽ നിറയ്ക്കാം' },
+            { id: 'act_apple', icon: '🍎', title: 'പഴക്കടയിലെ കണക്ക്', desc: 'ആപ്പിളുകൾ ട്രേകളിൽ അടുക്കാം' }
+        ],
+        mental_math: [
+            { id: 'mm_quick', icon: '⚡', title: 'വേഗത്തിൽ ഹരിക്കാം', desc: 'മനക്കണക്കായി പെട്ടെന്ന് ഹരിക്കാം' },
+            { id: 'mm_zeros', icon: '💯', title: '100, 200 കൊണ്ട് ഹരിക്കാം', desc: 'പൂജ്യങ്ങൾ ഉള്ള സംഖ്യകളുടെ ഹരണം' },
+            { id: 'mm_relation', icon: '🔄', title: 'ബന്ധം കണ്ടെത്താം', desc: 'ഗുണനപ്പട്ടിക വഴി ഹരിക്കാം' }
+        ],
+        worksheets: [
+            { id: 'ws_school', icon: '🏫', title: 'സ്കൂൾ സാധനങ്ങൾ', desc: 'ക്ലാസുകളിലേക്ക് തുല്യമായി കൊടുക്കാം' },
+            { id: 'ws_money', icon: '💵', title: 'നോട്ടുകൾ എണ്ണാം', desc: 'തുകയെ നോട്ടുകളായി മാറ്റാം' }
+        ],
+        problems: [
+            { id: 'prob_chalk', icon: '🖍️', title: 'ചോക്ക് നിർമ്മാണം', desc: 'ചോക്കുകൾ ക്ലാസുകളിലേക്ക് വീതിക്കാം' },
+            { id: 'prob_rice', icon: '🍚', title: 'അരി വിതരണം', desc: 'കുട്ടികൾക്ക് അരി വിതരണം ചെയ്യാം' },
+            { id: 'prob_parents', icon: '🪑', title: 'സ്വാഗതസംഘം', desc: 'കസേരകൾ വരിയായി ഇടാം' }
+        ],
+        puzzles: [
+            { id: 'puz_gooseberry', icon: '🍒', title: 'നെല്ലിക്കാക്കണക്ക്', desc: 'തുല്യമായി വീതിക്കുമ്പോഴുള്ള രസകരമായ ചോദ്യം' },
+            { id: 'puz_sweet', icon: '🍬', title: 'പിറന്നാൾ മധുരം', desc: 'മിഠായി തുല്യമായി നൽകാം' },
+            { id: 'puz_mango', icon: '🥭', title: 'മാമ്പഴക്കണക്ക്', desc: 'സഞ്ചിയിലെ മാമ്പഴങ്ങൾ കണ്ടെത്താം' }
+        ]
+    };
+
+    const NOTES = {
+        div_basics: [
+            "ഒരു കൂട്ടം സാധനങ്ങളെ തുല്യ എണ്ണമുള്ള ചെറിയ കൂട്ടങ്ങളായി മാറ്റുന്നതിനെ ഹരണം (Division) എന്ന് പറയുന്നു.",
+            "ഉദാഹരണത്തിന്, 36 സോപ്പുകട്ടകളെ 4 പെട്ടികളിലായി തുല്യമായി വെച്ചാൽ, ഒരു പെട്ടിയിൽ 9 സോപ്പുകട്ടകൾ ഉണ്ടാകും.",
+            "ഇതിനെ ഗണിതരൂപത്തിൽ ഇങ്ങനെ എഴുതാം: <span class='text-xl text-cyan-800 bg-cyan-100 px-2 rounded font-bold'>36 ÷ 4 = 9</span>",
+            "ഇവിടെ '÷' എന്നത് ഹരണചിഹ്നമാണ്."
+        ],
+        div_relation: [
+            "ഗുണനവും ഹരണവും തമ്മിൽ അടുത്ത ബന്ധമുണ്ട്.",
+            "ഒരു സംഖ്യയെ മറ്റൊരു സംഖ്യ കൊണ്ട് ഹരിക്കാൻ, ഹാരകത്തിന്റെ ഗുണനപ്പട്ടിക നോക്കാം.",
+            "ഉദാഹരണത്തിന്: 48 ÷ 6 കണക്കാക്കാൻ, <br>6 നെ ഏത് സംഖ്യകൊണ്ട് ഗുണിച്ചാലാണ് 48 കിട്ടുക എന്ന് നോക്കുക.",
+            "6 × 8 = 48 ആണല്ലോ. അതിനാൽ, <span class='text-xl text-cyan-800 bg-cyan-100 px-2 rounded font-bold'>48 ÷ 6 = 8</span>",
+            "ഇതിൽ നിന്ന് 48 ÷ 8 = 6 എന്നും മനസ്സിലാക്കാം."
+        ],
+        div_repeated_sub: [
+            "ഹരണം എന്നാൽ ഒരു സംഖ്യയിൽ നിന്ന് മറ്റൊരു സംഖ്യയെ ആവർത്തിച്ച് കുറയ്ക്കുന്നതാണ്.",
+            "ഉദാഹരണത്തിന്, 12 ൽ നിന്ന് 3 നെ എത്ര തവണ കുറയ്ക്കാം എന്ന് നോക്കാം.",
+            "12 - 3 = 9 (ഒന്നാം തവണ)",
+            "9 - 3 = 6 (രണ്ടാം തവണ)",
+            "6 - 3 = 3 (മൂന്നാം തവണ)",
+            "3 - 3 = 0 (നാലാം തവണ)",
+            "അതായത് 12 ൽ നിന്നും 3 നെ 4 തവണ കുറയ്ക്കാം. <br><span class='text-xl text-cyan-800 bg-cyan-100 px-2 rounded font-bold'>12 ÷ 3 = 4</span>"
+        ]
+    };
+
+    const QUIZ_QUESTIONS = [
+        { q: "36 മിഠായികൾ 4 പേർക്ക് തുല്യമായി വീതിച്ചാൽ ഒരാൾക്ക് എത്ര കിട്ടും?", options: ["8", "9", "6", "7"], ans: 1 }, 
+        { q: "48 ÷ 6 = 8 ആണെങ്കിൽ 48 ÷ 8 എത്ര?", options: ["8", "4", "6", "48"], ans: 2 }, 
+        { q: "80 ÷ 4 കണക്കാക്കാൻ ഏത് ഗുണനം ഉപയോഗിക്കാം?", options: ["4 × 20 = 80", "4 × 10 = 40", "8 × 10 = 80", "20 × 2 = 40"], ans: 0 },
+        { q: "ഒരു പെൻസിലിന് 4 രൂപയാണ് വില. 80 രൂപയ്ക്ക് എത്ര പെൻസിൽ വാങ്ങാം?", options: ["10", "40", "20", "320"], ans: 2 },
+        { q: "600 ÷ 3 എത്രയാണ്?", options: ["20", "300", "200", "30"], ans: 2 }
+    ];
+
+    // Audio Context
+    let audioCtx = null;
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type) {
+        if (!state.audioEnabled) return;
+        initAudio();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+            osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.3);
+            gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+            osc.start(now); osc.stop(now + 0.4);
+        } else if (type === 'wrong') {
+            osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(130, now + 0.3);
+            gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+            osc.start(now); osc.stop(now + 0.35);
+        } else if (type === 'click') {
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(400, now);
+            gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+            osc.start(now); osc.stop(now + 0.08);
+        }
+    }
+
+    function toggleAudio() {
+        state.audioEnabled = !state.audioEnabled;
+        document.getElementById('btnAudioToggle').innerText = state.audioEnabled ? '🔊' : '🔇';
+    }
+
+    // UI Navigation
+    function showScreen(id) {
+        playSound('click');
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'quizScreen') renderQuiz();
+        if(id === 'modelQPScreen') renderModelQP();
+        if(id === 'unitQPScreen') renderUnitQP();
+    }
+
+    function goBackFromContent() {
+        if(state.lastMenu) {
+            openChoose(state.lastMenu);
+        } else {
+            showScreen('homeScreen');
+        }
+    }
+
+    function openChoose(section) {
+        state.lastMenu = section;
+        state.currentSection = section;
+        
+        const titles = {
+            'learn': '📖 പഠിക്കാം',
+            'math_games': '🎮 ഗണിത കളികൾ',
+            'activities': '🎯 പ്രവർത്തനങ്ങൾ',
+            'mental_math': '🧠 മനക്കണക്ക്',
+            'problems': '💡 പ്രശ്നപരിഹാരം',
+            'worksheets': '📝 വർക്ക്ഷീറ്റുകൾ',
+            'puzzles': '🧩 പസിലുകൾ'
+        };
+        
+        document.getElementById('chooseTitle').innerText = titles[section] || 'വിഭാഗം';
+        
+        const list = document.getElementById('chooseList');
+        list.innerHTML = '';
+        
+        CONTENT_DATA[section].forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = "bg-white border-4 border-cyan-100 rounded-2xl p-4 flex items-center gap-4 hover:border-cyan-400 hover:bg-cyan-50 transition-all text-left shadow-sm";
+            btn.onclick = () => renderContent(item.id, item.title);
+            btn.innerHTML = `
+                <div class="text-4xl">${item.icon}</div>
+                <div>
+                    <div class="text-xl font-bold text-cyan-800">${item.title}</div>
+                    <div class="text-sm text-gray-600 font-semibold">${item.desc}</div>
+                </div>
+            `;
+            list.appendChild(btn);
+        });
+        
+        showScreen('chooseScreen');
+    }
+
+    function renderContent(id, title) {
+        document.getElementById('contentTitle').innerText = title;
+        const body = document.getElementById('contentBody');
+        body.innerHTML = '';
+
+        if(id === 'div_basics' || id === 'div_relation' || id === 'div_repeated_sub') {
+            const notes = NOTES[id];
+            let html = `<div class="space-y-4">`;
+            notes.forEach(note => {
+                html += `<div class="bg-cyan-50 border-l-4 border-cyan-500 p-4 rounded-r-lg text-lg font-semibold text-cyan-900">${note}</div>`;
+            });
+            html += `</div>`;
+            body.innerHTML = html;
+        } 
+        else if (id === 'game_fruit') renderGameFruit(body);
+        else if (id === 'game_dice') renderGameDice(body);
+        else if (id === 'act_soap') renderSoapActivity(body);
+        else if (id === 'act_doll') renderDollActivity(body);
+        else if (id === 'act_apple') renderActApple(body);
+        else if (id === 'mm_quick' || id === 'mm_zeros') renderMentalMath(body, id);
+        else if (id === 'mm_relation') renderMMRelation(body);
+        else if (id === 'ws_school' || id === 'ws_money') renderWorksheets(body, id);
+        else if (id === 'prob_chalk') renderProbChalk(body);
+        else if (id === 'prob_rice') renderProbRice(body);
+        else if (id === 'prob_parents') renderProbParents(body);
+        else if (id === 'puz_gooseberry') renderPuzGooseberry(body);
+        else if (id === 'puz_sweet') renderPuzSweet(body);
+        else if (id === 'puz_mango') renderPuzMango(body);
+
+        showScreen('contentScreen');
+    }
+
+    // --- Activities logic ---
+
+    function renderGameFruit(container) {
+        container.innerHTML = `
+            <div class="bg-red-50 border-4 border-red-200 rounded-2xl p-6">
+                <h3 class="text-2xl font-bold text-red-800 text-center mb-4">🥗 ഫ്രൂട്ട് സാലഡ്</h3>
+                <p class="text-lg font-semibold text-gray-700 mb-4 text-center">48 ഓറഞ്ചുകൾ കുട്ടികളുടെ 6 കൂട്ടർക്ക് തുല്യമായി വീതിച്ചു നൽകണം.</p>
+                <div class="space-y-4 font-bold text-lg text-gray-800 bg-white p-4 rounded-xl shadow-sm">
+                    <div class="bg-red-100 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
+                        <span>ആദ്യം 6 എണ്ണം വീതം കൊടുത്താൽ ആകെ (6 × 6):</span>
+                        <input type="number" id="gf1" class="fillbox w-20">
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
+                        <span>ബാക്കി ഓറഞ്ചുകൾ (48 - 36):</span>
+                        <input type="number" id="gf2" class="fillbox w-20">
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
+                        <span>ബാക്കിയുള്ളവ 2 എണ്ണം വീതം കൊടുത്താൽ ആകെ (6 × 2):</span>
+                        <input type="number" id="gf3" class="fillbox w-20">
+                    </div>
+                    <div class="bg-red-200 p-3 rounded-lg border-2 border-red-300 flex items-center justify-between flex-wrap gap-2">
+                        <span>ഓരോ കൂട്ടർക്കും കിട്ടിയ ആകെ ഓറഞ്ച് (6 + 2):</span>
+                        <input type="number" id="gf4" class="fillbox w-20">
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-red-500 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-red-600 shadow" onclick="checkGameFruit()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkGameFruit() {
+        const ans = [36, 12, 12, 8];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`gf${i+1}`);
+            if(input && parseInt(input.value) === val) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("കൃത്യം! 48 ÷ 6 = 8");
+        else handleWrong();
+    }
+
+    function renderGameDice(container) {
+        container.innerHTML = `
+            <div class="bg-indigo-50 border-4 border-indigo-200 rounded-2xl p-6 text-center">
+                <div class="text-5xl mb-4">🎲</div>
+                <h3 class="text-2xl font-bold text-indigo-800 mb-6">ഡൈസ് ഹരണക്കളി</h3>
+                <p class="text-lg font-semibold mb-4 text-gray-700">ചുവടെയുള്ള ഹരണങ്ങൾ ചെയ്ത് മുന്നേറാം!</p>
+                
+                <div class="space-y-4 font-bold text-lg text-gray-800 bg-white p-4 rounded-xl shadow-sm max-w-md mx-auto">
+                    <div class="flex items-center justify-between">
+                        <span>40 ÷ 10 =</span> <input type="number" id="gd1" class="fillbox w-20">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>35 ÷ 7 =</span> <input type="number" id="gd2" class="fillbox w-20">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>45 ÷ 9 =</span> <input type="number" id="gd3" class="fillbox w-20">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span>30 ÷ 5 =</span> <input type="number" id="gd4" class="fillbox w-20">
+                    </div>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-indigo-500 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-indigo-600 shadow" onclick="checkGameDice()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkGameDice() {
+        const ans = [4, 5, 5, 6];
+        let allCorrect = true;
+        ans.forEach((val, i) => {
+            const input = document.getElementById(`gd${i+1}`);
+            if(input && parseInt(input.value) === val) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("അടിപൊളി! എല്ലാ ഹരണങ്ങളും ശരിയാണ്.");
+        else handleWrong();
+    }
+
+    function renderActApple(container) {
+        container.innerHTML = `
+            <div class="bg-green-50 border-4 border-green-200 rounded-2xl p-6 text-center">
+                <div class="text-5xl mb-4">🍎</div>
+                <h3 class="text-2xl font-bold text-green-800 mb-4">പഴക്കടയിലെ വീതംവെപ്പ്</h3>
+                <p class="text-lg font-semibold mb-4 text-gray-700">പരമുച്ചേട്ടന്റെ കടയിൽ 35 ആപ്പിളുകൾ ഉണ്ട്. അവ 7 ട്രേകളിൽ തുല്യമായി അടുക്കിവെച്ചു.</p>
+                
+                <div class="flex flex-wrap items-center justify-center gap-4 bg-white p-4 rounded-xl shadow-sm mb-6 font-bold text-lg">
+                    <span>ഒരു ട്രേയിൽ എത്ര ആപ്പിൾ ഉണ്ട്? (35 ÷ 7) = </span>
+                    <input type="number" id="aa1" class="fillbox w-24">
+                </div>
+
+                <p class="text-lg font-semibold mb-4 text-gray-700">അതുപോലെ 36 ഓറഞ്ചുകൾ 6 എണ്ണം വീതം തുല്യമായി ട്രേകളിൽ വച്ചു.</p>
+                <div class="flex flex-wrap items-center justify-center gap-4 bg-white p-4 rounded-xl shadow-sm font-bold text-lg">
+                    <span>എത്ര ട്രേകൾ വേണ്ടിവരും? (36 ÷ 6) = </span>
+                    <input type="number" id="aa2" class="fillbox w-24">
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-green-500 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-green-600 shadow" onclick="checkActApple()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkActApple() {
+        const a1 = document.getElementById('aa1');
+        const a2 = document.getElementById('aa2');
+        let allCorrect = true;
+
+        if(parseInt(a1.value) === 5) { a1.style.borderColor = '#4CAF50'; a1.style.backgroundColor = '#E8F5E9'; }
+        else { a1.style.borderColor = '#F44336'; a1.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(parseInt(a2.value) === 6) { a2.style.borderColor = '#4CAF50'; a2.style.backgroundColor = '#E8F5E9'; }
+        else { a2.style.borderColor = '#F44336'; a2.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect();
+        else handleWrong();
+    }
+
+    function renderSoapActivity(container) {
+        container.innerHTML = `
+            <div class="bg-orange-50 border-4 border-orange-200 rounded-2xl p-6 text-center">
+                <div class="text-5xl mb-4">🧼</div>
+                <h3 class="text-2xl font-bold text-orange-800 mb-6">സോപ്പുകട്ടകൾ പെട്ടിയിലാക്കാം</h3>
+                <p class="text-lg font-semibold mb-4 text-gray-700">ഹരിതം ക്ലബ്ബ് നിർമ്മിച്ച 36 സോപ്പുകട്ടകൾ തുല്യമായി പെട്ടികളിലാക്കണം.</p>
+                
+                <div class="space-y-4 font-bold text-lg text-gray-800 bg-white p-4 rounded-xl shadow-sm">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span>36 സോപ്പുകട്ടകൾ 2 പെട്ടിയിലാക്കിയാൽ (36 ÷ 2):</span>
+                        <input type="number" id="soap1" class="fillbox w-20"> 
+                    </div>
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span>36 സോപ്പുകട്ടകൾ 3 പെട്ടിയിലാക്കിയാൽ (36 ÷ 3):</span>
+                        <input type="number" id="soap2" class="fillbox w-20"> 
+                    </div>
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span>36 സോപ്പുകട്ടകൾ 4 പെട്ടിയിലാക്കിയാൽ (36 ÷ 4):</span>
+                        <input type="number" id="soap3" class="fillbox w-20"> 
+                    </div>
+                    <div class="flex items-center justify-between flex-wrap gap-2 bg-orange-100 p-2 rounded-lg">
+                        <span>36 സോപ്പുകട്ടകൾ 9 പെട്ടിയിലാക്കിയാൽ (36 ÷ 9):</span>
+                        <input type="number" id="soap4" class="fillbox w-20"> 
+                    </div>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button class="bg-orange-500 text-white px-8 py-2 rounded-full font-bold text-lg hover:bg-orange-600 shadow" onclick="checkSoapActivity()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkSoapActivity() {
+        const answers = [18, 12, 9, 4];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`soap${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("കൃത്യം! വളരെ നന്നായി ചെയ്തു.");
+        else handleWrong();
+    }
+
+    function renderDollActivity(container) {
+         container.innerHTML = `
+            <div class="bg-pink-50 border-4 border-pink-200 rounded-2xl p-6">
+                <h3 class="text-2xl font-bold text-pink-800 text-center mb-4">🪆 പാവ നിർമ്മാണം</h3>
+                <div class="bg-white p-4 rounded-xl shadow-sm mb-6 border border-pink-100 text-center">
+                    <p class="font-semibold text-gray-700 text-lg">കുട്ടികൾ ഉണ്ടാക്കിയ 48 പാവകൾ 6 പെട്ടിയിൽ തുല്യമായി വയ്ക്കണം. എങ്ങനെ വയ്ക്കാം?</p>
+                </div>
+                
+                <div class="space-y-4 font-bold text-lg text-gray-700 mb-6">
+                    <div class="bg-pink-100 p-3 rounded-lg flex items-center justify-between flex-wrap">
+                        <span>ഓരോ പെട്ടിയിലും 5 എണ്ണം വീതം വച്ചാൽ (6 × 5):</span>
+                        <input type="number" id="doll1" class="fillbox w-20" placeholder="30">
+                    </div>
+                    <div class="bg-pink-100 p-3 rounded-lg flex items-center justify-between flex-wrap">
+                        <span>ബാക്കി പാവകൾ (48 - 30):</span>
+                        <input type="number" id="doll2" class="fillbox w-20" placeholder="18">
+                    </div>
+                    <div class="bg-pink-100 p-3 rounded-lg flex items-center justify-between flex-wrap">
+                        <span>ബാക്കിയുള്ളവ 2 എണ്ണം വീതം വച്ചാൽ (6 × 2):</span>
+                        <input type="number" id="doll3" class="fillbox w-20" placeholder="12">
+                    </div>
+                    <div class="bg-pink-100 p-3 rounded-lg flex items-center justify-between flex-wrap">
+                        <span>ഇനി ബാക്കി പാവകൾ (18 - 12):</span>
+                        <input type="number" id="doll4" class="fillbox w-20" placeholder="6">
+                    </div>
+                    <div class="bg-pink-200 p-3 rounded-lg border-2 border-pink-300 flex items-center justify-between flex-wrap">
+                        <span>അപ്പോൾ ഒരു പെട്ടിയിൽ ആകെ എത്ര പാവകൾ വരും? (48 ÷ 6):</span>
+                        <input type="number" id="doll5" class="fillbox w-24">
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="bg-pink-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-pink-700" onclick="checkDollActivity()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkDollActivity() {
+        const answers = [30, 18, 12, 6, 8];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`doll${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("ശരിയാണ്! 48 ÷ 6 = 8");
+        else handleWrong();
+    }
+
+    function renderMentalMath(container, type) {
+        if(type === 'mm_quick') {
+            container.innerHTML = `
+                <div class="space-y-6 bg-teal-50 p-6 rounded-2xl border-4 border-teal-200">
+                    <h3 class="text-2xl font-bold text-teal-800 text-center mb-4">വേഗത്തിൽ പറയാം</h3>
+                    <p class="text-center font-semibold text-gray-700 bg-white p-2 rounded-lg mb-4">ഗുണനപ്പട്ടിക ഓർത്ത് എളുപ്പത്തിൽ ഉത്തരം കണ്ടെത്താം.</p>
+                    <div class="space-y-4 text-lg font-bold text-gray-700">
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>80 ÷ 4 = </span> <input type="number" id="mm1" class="fillbox w-28">
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>60 ÷ 3 = </span> <input type="number" id="mm2" class="fillbox w-28">
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>54 ÷ 6 = </span> <input type="number" id="mm3" class="fillbox w-28">
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>72 ÷ 6 = </span> <input type="number" id="mm4" class="fillbox w-28">
+                        </div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button class="bg-teal-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-teal-700" onclick="checkMentalMath([20, 20, 9, 12], 4)">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                    </div>
+                </div>
+            `;
+        } else {
+             container.innerHTML = `
+                <div class="space-y-6 bg-blue-50 p-6 rounded-2xl border-4 border-blue-200">
+                    <h3 class="text-2xl font-bold text-blue-800 text-center mb-4">പൂജ്യങ്ങളുള്ള ഹരണം</h3>
+                    <div class="space-y-4 text-lg font-bold text-gray-700">
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>3600 ÷ 100 = </span> <input type="number" id="mm1" class="fillbox w-28">
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>3600 ÷ 200 = </span> <input type="number" id="mm2" class="fillbox w-28">
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl shadow-sm">
+                            <span>800 ÷ 4 = </span> <input type="number" id="mm3" class="fillbox w-28">
+                        </div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <button class="bg-blue-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-blue-700" onclick="checkMentalMath([36, 18, 200], 3)">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function renderMMRelation(container) {
+        container.innerHTML = `
+            <div class="space-y-6 bg-purple-50 p-6 rounded-2xl border-4 border-purple-200">
+                <h3 class="text-2xl font-bold text-purple-800 text-center mb-4">ഗുണനവും ഹരണവും</h3>
+                <p class="text-center font-semibold text-gray-700 bg-white p-2 rounded-lg mb-4">ഗുണനഫലം ഉപയോഗിച്ച് ഹരണഫലം കണ്ടെത്താം.</p>
+                <div class="space-y-4 text-lg font-bold text-gray-700">
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <p class="text-purple-800 mb-2">8 × 6 = 48</p>
+                        <div class="flex justify-between items-center mb-2"><span>48 ÷ 8 = </span> <input type="number" id="mmr1" class="fillbox w-28"></div>
+                        <div class="flex justify-between items-center"><span>48 ÷ 6 = </span> <input type="number" id="mmr2" class="fillbox w-28"></div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <p class="text-purple-800 mb-2">9 × 4 = 36</p>
+                        <div class="flex justify-between items-center mb-2"><span>36 ÷ 9 = </span> <input type="number" id="mmr3" class="fillbox w-28"></div>
+                        <div class="flex justify-between items-center"><span>36 ÷ 4 = </span> <input type="number" id="mmr4" class="fillbox w-28"></div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-purple-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-purple-700" onclick="checkMMRelation()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkMMRelation() {
+        const answers = [6, 8, 4, 9];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`mmr${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("എല്ലാ ഉത്തരങ്ങളും ശരിയാണ്!");
+        else handleWrong();
+    }
+
+    function renderWorksheets(container, type) {
+        if(type === 'ws_school') {
+            container.innerHTML = `
+                <div class="space-y-6 bg-yellow-50 p-6 rounded-2xl border-4 border-yellow-200">
+                    <h3 class="text-xl font-bold text-yellow-800 pb-2 border-b-2 border-yellow-300">🏫 സ്കൂളിലേക്ക് വിതരണം</h3>
+                    <p class="font-semibold text-gray-700 mb-4">48 നോട്ടുബുക്കുകൾ 5 പേർക്ക് വീതിക്കുന്നു. ആദ്യത്തെ കുട്ടിക്ക് 3 നോട്ടുബുക്ക് കൂടുതൽ കിട്ടി. മറ്റുള്ളവർക്കെല്ലാം ഒരേ എണ്ണമാണ് കിട്ടിയത്.</p>
+                    
+                    <div class="bg-white p-4 rounded-xl border border-yellow-100 shadow-sm mb-4 space-y-3 font-bold text-gray-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span>ആദ്യം കൂടുതൽ നൽകിയ 3 ബുക്കുകൾ മാറ്റിയാൽ (48 - 3) =</span>
+                            <input type="number" id="ws1" class="fillbox w-20">
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span>ഇപ്പോൾ ബാക്കിയുള്ളവ 5 പേർക്ക് തുല്യമായി നൽകിയാൽ (45 ÷ 5) =</span>
+                            <input type="number" id="ws2" class="fillbox w-20">
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-yellow-100 p-2 rounded">
+                            <span>അപ്പോൾ ആദ്യത്തെ കുട്ടിക്ക് കിട്ടിയത് (9 + 3) =</span>
+                            <input type="number" id="ws3" class="fillbox w-20">
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="bg-yellow-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-yellow-700" onclick="checkWorksheet([45, 9, 12])">പരിശോധിക്കുക</button>
+                    </div>
+                </div>
+            `;
+        } else {
+             container.innerHTML = `
+                <div class="space-y-6 bg-blue-50 p-6 rounded-2xl border-4 border-blue-200">
+                    <h3 class="text-xl font-bold text-blue-800 pb-2 border-b-2 border-blue-300">💵 നോട്ടുകൾ എണ്ണാം</h3>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-blue-100 text-center">
+                        <p class="text-lg font-semibold mb-4 text-gray-700">പെൻസിൽ വിറ്റ വകയിൽ മിൻഹയ്ക്ക് 3500 രൂപ കിട്ടി.</p>
+                        <div class="space-y-4 font-bold text-gray-800">
+                            <div class="bg-blue-50 p-3 rounded-lg flex justify-between items-center flex-wrap gap-2">
+                                <span>എല്ലാം 100 ന്റെ നോട്ട് ആണെങ്കിൽ എത്ര നോട്ടുകൾ? (3500 ÷ 100):</span>
+                                <input type="number" id="ws1" class="fillbox w-28">
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-lg flex justify-between items-center flex-wrap gap-2 border-2 border-blue-200">
+                                <span>എല്ലാം 500 ന്റെ നോട്ട് ആയിരുന്നുവെങ്കിൽ എത്ര നോട്ട്? (3500 ÷ 500):</span>
+                                <input type="number" id="ws2" class="fillbox w-28">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="bg-blue-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-blue-700" onclick="checkWorksheet([35, 7])">പരിശോധിക്കുക</button>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function checkWorksheet(answers) {
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`ws${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("എല്ലാ ഉത്തരങ്ങളും ശരിയാണ്!");
+        else playSound('wrong');
+    }
+
+    function checkMentalMath(answers, count) {
+        let allCorrect = true;
+        for(let i=0; i<count; i++){
+            const input = document.getElementById(`mm${i+1}`);
+            if(input && parseInt(input.value) === answers[i]) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        }
+        if(allCorrect) handleCorrect("എല്ലാ ഉത്തരങ്ങളും ശരിയാണ്!");
+        else handleWrong();
+    }
+
+    function renderProbChalk(container) {
+        container.innerHTML = `
+            <div class="space-y-6 bg-yellow-50 p-6 rounded-2xl border-4 border-yellow-300">
+                <div class="bg-white p-5 rounded-xl shadow border-l-4 border-yellow-500">
+                    <p class="text-xl font-bold mb-4">🖍️ ചോക്ക് നിർമ്മാണം</p>
+                    <p class="text-lg font-semibold text-gray-700 mb-4">ക്ലബ്ബ് ഉണ്ടാക്കിയ ചോക്ക് ഒരു പെട്ടിയിൽ 10 എണ്ണം വീതമാണ് നിറച്ചത്. 9 പെട്ടി ചോക്കും പുറമെ 6 എണ്ണവും സ്കൂളിലെ 8 ക്ലാസിലേക്ക് തുല്യമായി വീതിച്ചു കൊടുത്തു.</p>
+                    
+                    <div class="space-y-3 font-bold text-gray-800">
+                        <div class="bg-yellow-100 p-2 rounded flex items-center justify-between flex-wrap">
+                            <span>ആകെ ചോക്കിന്റെ എണ്ണം (90 + 6) =</span>
+                            <input type="number" id="pc1" class="fillbox w-24">
+                        </div>
+                        <div class="bg-yellow-200 p-3 rounded border-2 border-yellow-400 flex items-center justify-between mt-2 flex-wrap">
+                            <span>ഓരോ ക്ലാസിലും കിട്ടിയത് (96 ÷ 8) =</span>
+                            <input type="number" id="pc2" class="fillbox w-24">
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-yellow-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-yellow-700" onclick="checkProbChalk()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkProbChalk() {
+        const answers = [96, 12];
+        let allCorrect = true;
+        answers.forEach((ans, index) => {
+            const input = document.getElementById(`pc${index+1}`);
+            if(input && parseInt(input.value) === ans) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("അഭിനന്ദനങ്ങൾ! പ്രശ്നം പരിഹരിച്ചു!");
+        else handleWrong();
+    }
+
+    function renderProbRice(container) {
+         container.innerHTML = `
+            <div class="space-y-6 bg-gray-100 p-6 rounded-2xl border-4 border-gray-300">
+                <div class="bg-white p-5 rounded-xl shadow border-l-4 border-gray-600">
+                    <p class="text-xl font-bold mb-4">🍚 അരി വിതരണം</p>
+                    <p class="text-lg font-semibold text-gray-700 mb-4">സ്കൂളിലെ കുട്ടികൾക്ക് ഓണം പ്രമാണിച്ച് 5 കിലോ വീതം അരി കൊടുക്കുന്നു. 37 ചാക്ക് അരി എത്തി. ഓരോ ചാക്കിലും 50 കിലോ അരിയുണ്ട്.</p>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg space-y-3 font-bold text-gray-800">
+                         <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span>ഒരു ചാക്ക് അരി എത്ര കുട്ടികൾക്ക് കൊടുക്കാം? (50 ÷ 5) =</span>
+                            <input type="number" id="pr1" class="fillbox w-24"> 
+                        </div>
+                        <div class="flex items-center justify-between flex-wrap gap-2 mt-4 bg-gray-200 p-3 rounded">
+                            <span>37 ചാക്ക് അരി ആകെ എത്ര കുട്ടികൾക്ക് കൊടുക്കാം? (37 × 10) =</span>
+                            <input type="number" id="pr2" class="fillbox w-28">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button class="bg-gray-700 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-gray-800" onclick="checkProbRice()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkProbRice() {
+        const p1 = document.getElementById('pr1');
+        const p2 = document.getElementById('pr2');
+        let allCorrect = true;
+
+        if(parseInt(p1.value) === 10) { p1.style.borderColor = '#4CAF50'; p1.style.backgroundColor = '#E8F5E9'; }
+        else { p1.style.borderColor = '#F44336'; p1.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(parseInt(p2.value) === 370) { p2.style.borderColor = '#4CAF50'; p2.style.backgroundColor = '#E8F5E9'; }
+        else { p2.style.borderColor = '#F44336'; p2.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect("ശരിയാണ്! 370 കുട്ടികൾക്ക് അരി കൊടുക്കാം.");
+        else handleWrong();
+    }
+
+    function renderProbParents(container) {
+        container.innerHTML = `
+            <div class="space-y-6 bg-indigo-50 p-6 rounded-2xl border-4 border-indigo-300">
+                <div class="bg-white p-5 rounded-xl shadow border-l-4 border-indigo-500">
+                    <p class="text-xl font-bold mb-4">🪑 സ്വാഗതസംഘം</p>
+                    <p class="text-lg font-semibold text-gray-700 mb-4">ക്യാമ്പിന്റെ യോഗത്തിലേക്ക് 84 രക്ഷിതാക്കൾ വന്നു. ഓരോ വരിയിലും 6 കസേരയിലാണ് രക്ഷിതാക്കൾ ഇരുന്നത്.</p>
+                    <div class="bg-indigo-100 p-4 rounded-lg flex items-center justify-between flex-wrap gap-2 font-bold text-gray-800">
+                        <span>എത്ര വരിയുണ്ട്? (84 ÷ 6) =</span>
+                        <input type="number" id="pp1" class="fillbox w-28">
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="bg-indigo-600 text-white px-8 py-2 rounded-full font-bold text-lg shadow hover:bg-indigo-700" onclick="checkProbParents()">ഉത്തരം പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkProbParents() {
+        const p1 = document.getElementById('pp1');
+        if(parseInt(p1.value) === 14) { 
+            p1.style.borderColor = '#4CAF50'; p1.style.backgroundColor = '#E8F5E9';
+            handleCorrect("ശരിയാണ്! 14 വരികളുണ്ട്.");
+        } else { 
+            p1.style.borderColor = '#F44336'; p1.style.backgroundColor = '#FFEBEE';
+            handleWrong(); 
+        }
+    }
+
+    function renderPuzMango(container) {
+        container.innerHTML = `
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-orange-800 border-b-2 border-orange-200 pb-2">🥭 മാമ്പഴക്കണക്ക്</h3>
+                <div class="bg-orange-50 p-5 rounded-xl shadow-sm border border-orange-200 mb-4 text-center">
+                    <p class="font-semibold text-gray-800 mb-4 text-lg">എന്റെ സഞ്ചിയിൽ കുറേ മാമ്പഴമുണ്ട്. പകുതി എണ്ണം മാമന് കൊടുത്തു. ബാക്കിയുള്ളതിന്റെ പകുതി കൂട്ടുകാരന് കൊടുത്തു. മിച്ചമുണ്ടായിരുന്ന 5 എണ്ണം അയൽക്കാരനും കൊടുത്തു.</p>
+                    <div class="bg-white p-4 rounded-xl border border-orange-100 inline-block text-left w-full">
+                        <p class="font-bold mb-3 text-orange-900">പിന്നിൽ നിന്നും കണക്കാക്കാം:</p>
+                        <div class="space-y-3 font-semibold text-gray-700">
+                            <div class="flex items-center justify-between flex-wrap">
+                                <span>അയൽക്കാരന് കൊടുത്തത്: 5</span>
+                            </div>
+                            <div class="flex items-center justify-between flex-wrap">
+                                <span>കൂട്ടുകാരന് കൊടുക്കുന്നതിന് മുൻപ് ഉണ്ടായിരുന്നത് (5 × 2):</span>
+                                <input type="number" id="pzm1" class="fillbox w-20">
+                            </div>
+                            <div class="flex items-center justify-between flex-wrap bg-orange-100 p-2 rounded">
+                                <span class="font-bold text-orange-900">മാമന് കൊടുക്കുന്നതിന് മുൻപ് (ആദ്യം സഞ്ചിയിൽ) ഉണ്ടായിരുന്നത് (10 × 2):</span>
+                                <input type="number" id="pzm2" class="fillbox w-24">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="bg-orange-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-orange-700" onclick="checkPuzMango()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkPuzMango() {
+        const p1 = document.getElementById('pzm1');
+        const p2 = document.getElementById('pzm2');
+        let allCorrect = true;
+
+        if(parseInt(p1.value) === 10) { p1.style.borderColor = '#4CAF50'; p1.style.backgroundColor = '#E8F5E9'; }
+        else { p1.style.borderColor = '#F44336'; p1.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(parseInt(p2.value) === 20) { p2.style.borderColor = '#4CAF50'; p2.style.backgroundColor = '#E8F5E9'; }
+        else { p2.style.borderColor = '#F44336'; p2.style.backgroundColor = '#FFEBEE'; allCorrect = false; }
+
+        if(allCorrect) handleCorrect("അടിപൊളി! സഞ്ചിയിൽ 20 മാമ്പഴം ഉണ്ടായിരുന്നു.");
+        else handleWrong();
+    }
+
+    function renderPuzGooseberry(container) {
+         container.innerHTML = `
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-green-800 border-b-2 border-green-200 pb-2">🍒 നെല്ലിക്കാക്കണക്ക്</h3>
+                <div class="bg-green-50 p-5 rounded-xl shadow-sm border border-green-200 mb-4">
+                    <p class="font-semibold text-gray-800 mb-4 text-lg">മിലാദ് വാങ്ങിയ നെല്ലിക്കയുടെ എണ്ണം 10 നും 16 നും ഇടയിലാണ്. പകുതി എണ്ണം വാസുവിന് കൊടുത്തു. വാസു അത് തന്റെ 2 മക്കൾക്കും മിലാദ് തന്റെ 3 മക്കൾക്കും തുല്യമായി വീതിച്ചു.</p>
+                    <ul class="list-disc ml-6 text-gray-700 mb-4 font-semibold">
+                        <li>നെല്ലിക്കയുടെ എണ്ണം ഒറ്റസംഖ്യ ആകരുത് (പകുതി കൊടുക്കണമല്ലോ).</li>
+                        <li>പകുതി എടുത്താൽ അത് 3 കൊണ്ട് ഹരിക്കാൻ കഴിയണം (മിലാദിന് 3 മക്കളാണ്).</li>
+                    </ul>
+                    <div class="space-y-3 font-bold">
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <span>ആകെ നെല്ലിക്കയുടെ എണ്ണം:</span>
+                            <input type="number" id="pzg1" class="fillbox w-20">
+                        </div>
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <span>വാസുവിന്റെ മക്കൾക്ക് ഒരാൾക്ക് കിട്ടിയത്:</span>
+                            <input type="number" id="pzg2" class="fillbox w-20">
+                        </div>
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <span>മിലാദിന്റെ മക്കൾക്ക് ഒരാൾക്ക് കിട്ടിയത്:</span>
+                            <input type="number" id="pzg3" class="fillbox w-20">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="bg-green-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-green-700" onclick="checkPuzGooseberry()">ഉത്തരങ്ങൾ പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkPuzGooseberry() {
+        const ans = [
+            { id: 'pzg1', val: 12 }, // Total
+            { id: 'pzg2', val: 3 },  // Vasu gets 6, children get 3 each
+            { id: 'pzg3', val: 2 }   // Milad keeps 6, children get 2 each
+        ];
+        
+        let allCorrect = true;
+        ans.forEach(item => {
+            const input = document.getElementById(item.id);
+            if(input && parseInt(input.value) === item.val) {
+                input.style.borderColor = '#4CAF50'; input.style.backgroundColor = '#E8F5E9';
+            } else if (input) {
+                input.style.borderColor = '#F44336'; input.style.backgroundColor = '#FFEBEE'; allCorrect = false;
+            }
+        });
+        if(allCorrect) handleCorrect("അടിപൊളി! പസിൽ കൃത്യമായി കണ്ടെത്തി.");
+        else playSound('wrong');
+    }
+    
+    function renderPuzSweet(container) {
+         container.innerHTML = `
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-pink-800 border-b-2 border-pink-200 pb-2">🍬 പിറന്നാൾ മധുരം</h3>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-pink-100 mb-4 text-center">
+                    <p class="font-semibold text-gray-700 mb-4 text-lg">ക്ലാസിലെ 40 കുട്ടികൾക്ക് ശ്രദ്ധ 4 മിഠായി വീതം കൊടുത്തു തുടങ്ങി. 10 കുട്ടികൾക്ക് കിട്ടിയില്ല. എല്ലാവർക്കും ഒരേ എണ്ണം കിട്ടണം. അപ്പോൾ ഒരാൾക്ക് എത്ര മിഠായി കിട്ടും?</p>
+                    <div class="bg-pink-50 p-4 rounded-xl border border-pink-200 inline-block text-left">
+                        <p class="font-bold mb-3 text-pink-900">എങ്ങനെ കണക്കാക്കാം?</p>
+                        <p class="text-gray-700 font-semibold mb-3">ആകെ മിഠായികൾ = 30 കുട്ടികൾ × 4 = 120 മിഠായികൾ.</p>
+                        <div class="flex items-center gap-4 flex-wrap">
+                            <span class="font-bold">ഇത് 40 പേർക്ക് വീതിച്ചാൽ (120 ÷ 40):</span>
+                            <input type="number" id="pzs_ans" class="fillbox w-20"> മിഠായി വീതം
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="bg-pink-600 text-white px-6 py-2 rounded-full font-bold shadow hover:bg-pink-700" onclick="checkPuzSweet()">പരിശോധിക്കുക</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function checkPuzSweet() {
+        const ans = document.getElementById('pzs_ans');
+        if(parseInt(ans.value) === 3) { 
+            ans.style.borderColor = '#4CAF50'; ans.style.backgroundColor = '#E8F5E9';
+            handleCorrect("ശരിയാണ്! എല്ലാവർക്കും 3 മിഠായി വീതം കിട്ടും.");
+        }
+        else { 
+            ans.style.borderColor = '#F44336'; ans.style.backgroundColor = '#FFEBEE';
+            handleWrong();
+        }
+    }
+
+    function renderQuiz() {
+        state.quizSubmitted = false;
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        document.getElementById('quizScoreBox').classList.add('hidden');
+
+        QUIZ_QUESTIONS.forEach((q, qIndex) => {
+            let html = `
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-l-4 border-cyan-500 mb-4">
+                    <p class="text-lg font-bold mb-4 text-gray-800">${qIndex + 1}. ${q.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="qopts_${qIndex}">
+            `;
+            q.options.forEach((opt, oIndex) => {
+                html += `<button class="quiz-opt border-2 border-gray-300 rounded-xl py-3 px-4 font-semibold text-gray-700 hover:bg-cyan-50 hover:border-cyan-300 transition-colors text-left" data-qi="${qIndex}" data-oi="${oIndex}" onclick="selectQuizOpt(${qIndex}, ${oIndex})">${opt}</button>`;
+            });
+            html += `</div></div>`;
+            container.innerHTML += html;
+        });
+    }
+
+    function selectQuizOpt(qIndex, oIndex) {
+        if(state.quizSubmitted) return;
+        playSound('click');
+        const opts = document.querySelectorAll(`#qopts_${qIndex} .quiz-opt`);
+        opts.forEach(opt => opt.classList.remove('bg-cyan-100', 'border-cyan-500', 'selected'));
+        const selected = document.querySelector(`#qopts_${qIndex} .quiz-opt[data-oi="${oIndex}"]`);
+        selected.classList.add('bg-cyan-100', 'border-cyan-500', 'selected');
+    }
+
+    function submitQuiz() {
+        if(state.quizSubmitted) return;
+        
+        let allAnswered = true;
+        QUIZ_QUESTIONS.forEach((q, i) => {
+            if(!document.querySelector(`#qopts_${i} .quiz-opt.selected`)) allAnswered = false;
+        });
+
+        if(!allAnswered) {
+            alert("എല്ലാ ചോദ്യങ്ങൾക്കും ഉത്തരം നൽകുക.");
+            return;
+        }
+
+        state.quizSubmitted = true;
+        let score = 0;
+
+        QUIZ_QUESTIONS.forEach((q, qIndex) => {
+            const selected = document.querySelector(`#qopts_${qIndex} .quiz-opt.selected`);
+            const opts = document.querySelectorAll(`#qopts_${qIndex} .quiz-opt`);
+            
+            opts.forEach(opt => {
+                const oi = parseInt(opt.dataset.oi);
+                if (oi === q.ans) {
+                    opt.classList.remove('border-gray-300', 'hover:bg-cyan-50');
+                    opt.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                } else if (opt.classList.contains('selected')) {
+                    opt.classList.remove('bg-cyan-100', 'border-cyan-500');
+                    opt.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                }
+            });
+
+            if (selected && parseInt(selected.dataset.oi) === q.ans) score++;
+        });
+
+        const scoreBox = document.getElementById('quizScoreBox');
+        scoreBox.classList.remove('hidden');
+        scoreBox.innerHTML = `നിങ്ങളുടെ സ്കോർ: <span class="text-3xl text-cyan-700 ml-2">${score} / ${QUIZ_QUESTIONS.length}</span>`;
+        
+        if(score >= 4) { playSound('correct'); state.score += 20; updateScore(); } 
+        else { playSound('wrong'); }
+    }
+
+    function renderModelQP() {
+        const container = document.getElementById('modelQPContainer');
+        container.innerHTML = `
+            <div class="text-center mb-8 border-b-2 border-gray-200 pb-4">
+                <h2 class="text-2xl font-extrabold text-blue-800">മോഡൽ ചോദ്യപേപ്പർ</h2>
+                <p class="text-gray-600 font-semibold mt-1">യൂണിറ്റ് 9 : തുല്യമായ കൂട്ടം</p>
+            </div>
+            <div class="space-y-6">
+                <div><h3 class="font-bold text-lg mb-2">1. ഹരണഫലം കണ്ടെത്തുക.</h3><p class="ml-4 font-semibold text-gray-700">72 ÷ 6 = <span class="border-b border-black w-12 inline-block"></span></p></div>
+                <div><h3 class="font-bold text-lg mb-2">2. തുല്യമായി വീതിക്കുക.</h3><p class="ml-4 font-semibold text-gray-700">48 നോട്ടുബുക്കുകൾ 4 പേർക്ക് തുല്യമായി നൽകിയാൽ ഒരാൾക്ക് എത്ര എണ്ണം കിട്ടും?</p></div>
+                <div><h3 class="font-bold text-lg mb-2">3. ബന്ധം ഉപയോഗിച്ച് ഉത്തരം കാണുക.</h3><p class="ml-4 font-semibold text-gray-700">80 ÷ 4 = 20 ആണെങ്കിൽ, 84 ÷ 4 എത്ര?</p></div>
+            </div>
+            <div class="mt-8 pt-4 border-t-2 border-gray-200">
+                <button class="bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-bold hover:bg-gray-300" onclick="document.getElementById('mqpAnswers').classList.toggle('hidden')">💡 ഉത്തരങ്ങൾ കാണുക</button>
+                <div id="mqpAnswers" class="hidden mt-4 bg-green-50 border border-green-200 p-4 rounded-lg space-y-2 font-semibold text-green-900">
+                    <p>1. 12 (60 ÷ 6 = 10, 12 ÷ 6 = 2, 10 + 2 = 12)</p>
+                    <p>2. 12 എണ്ണം (48 ÷ 4 = 12)</p>
+                    <p>3. 21 (80 ÷ 4 = 20, 4 ÷ 4 = 1. ഉത്തരം: 20 + 1 = 21)</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderUnitQP() {
+        const paper = document.getElementById('unitQPPaper');
+        paper.innerHTML = `
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold underline">യൂണിറ്റ് മൂല്യനിർണ്ണയം</h2>
+                <h3 class="text-xl font-semibold mt-1">ഗണിതം - ക്ലാസ് 4 (തുല്യമായ കൂട്ടം)</h3>
+            </div>
+            <div class="flex justify-between font-bold border-b-2 border-black pb-2 mb-6">
+                <span>പേര്: ........................</span><span>സമയം: 45 മിനിറ്റ്</span>
+            </div>
+            <div class="space-y-6 text-lg">
+                <div><p class="font-bold">1. പൂരിപ്പിക്കുക.</p><p class="ml-4 mt-2">60 ÷ 3 = .............</p></div>
+                <div><p class="font-bold">2. പായ്ക്കറ്റിലാക്കാം.</p><p class="ml-4 mt-2">അര ഡസൻ (6) വീതമുള്ള 12 പായ്ക്കറ്റ് പേനകൾ ഉണ്ട്. ഇവ 4 എണ്ണം വീതമുള്ള എത്ര പായ്ക്കറ്റുകളാക്കാം?</p><div class="h-24"></div></div>
+                <div><p class="font-bold">3. ഹരിക്കാം.</p><p class="ml-4 mt-2">96 നെ 8 കൊണ്ട് ഹരിക്കുക.</p><div class="h-24"></div></div>
+                <div><p class="font-bold">4. എത്ര നോട്ടുകൾ?</p><p class="ml-4 mt-2">ഒരു സാധനം വിറ്റ വകയിൽ രാമുവിന് 3500 രൂപ കിട്ടി. എല്ലാം 100 ന്റെ നോട്ടുകളാണ്. എത്ര നോട്ടുകൾ ഉണ്ടാകും? 500 ന്റെ നോട്ടുകളായിരുന്നെങ്കിൽ എത്ര എണ്ണം ഉണ്ടാകുമായിരുന്നു?</p><div class="h-32"></div></div>
+            </div>
+        `;
+    }
+
+    function handleCorrect(msg = "ഉത്തരം ശരിയാണ്!") {
+        playSound('correct');
+        state.score += 10; updateScore();
+        showFeedbackModal('🏅', 'കൊള്ളാം!', msg, 'text-cyan-700', 'bg-cyan-600', 'hover:bg-cyan-700');
+    }
+
+    function handleWrong() {
+        playSound('wrong');
+        showFeedbackModal('🤔', 'അയ്യോ!', 'ഒന്നുകൂടി ശ്രമിച്ചു നോക്കൂ.', 'text-red-700', 'bg-red-600', 'hover:bg-red-700');
+    }
+
+    function showFeedbackModal(icon, title, msg, titleClass, btnClass, btnHover) {
+        document.getElementById('modalIcon').innerText = icon;
+        const titleEl = document.getElementById('modalTitle');
+        titleEl.innerText = title; titleEl.className = `text-2xl font-extrabold mb-2 ${titleClass}`;
+        document.getElementById('modalMsg').innerText = msg;
+        const btnEl = document.querySelector('#modalContent button');
+        btnEl.className = `${btnClass} text-white px-8 py-2 rounded-full font-bold text-lg transition-colors ${btnHover}`;
+        
+        const modal = document.getElementById('feedbackModal');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        const content = document.getElementById('modalContent');
+        setTimeout(() => { content.classList.remove('scale-95'); content.classList.add('scale-100'); }, 10);
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('feedbackModal');
+        const content = document.getElementById('modalContent');
+        content.classList.remove('scale-100'); content.classList.add('scale-95');
+        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 200);
+    }
+
+    function updateScore() { document.getElementById('valScore').innerText = state.score; }
+    function printPage() { window.print(); }
+
+    window.onload = function() {
+        updateScore();
+        document.body.addEventListener('click', initAudio, { once: true });
+        document.body.addEventListener('touchstart', initAudio, { once: true });
+    };
+</script>
+</body>
+</html>
